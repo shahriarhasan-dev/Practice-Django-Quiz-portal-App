@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Options for: "{{ question.question }}"</h2>
+<div class="card">
+    <a href="{% url 'addOption' question.id %}" class="btn btn-primary" style="margin-bottom:15px; display:inline-block;">+ Add Option</a>
+    <a href="{% url 'questionList' question.quiz.id %}" class="btn btn-secondary" style="margin-bottom:15px; display:inline-block; margin-left:10px;">Back to Questions</a>
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Option</th>
+            <th>Correct?</th>
+            <th>Actions</th>
+        </tr>
+        {% for option in data %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ option.option }}</td>
+            <td>{% if option.is_correct %}<span style="color:green; font-weight:bold;">Yes</span>{% else %}<span style="color:red;">No</span>{% endif %}</td>
+            <td>
+                <a href="{% url 'deleteOption' option.id %}" class="btn btn-danger" onclick="return confirm('Delete this option?')">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" style="text-align:center; color:#999;">No options added yet.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

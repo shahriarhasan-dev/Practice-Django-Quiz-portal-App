@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>Add Option</h2>
+    <p style="color:#555;">Question: <strong>{{ question.question }}</strong></p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add Option</button>
+        <a href="{% url 'manage_quiz' question.quiz.id %}" class="btn" style="background:#6c757d; margin-left:10px;">Cancel</a>
+    </form>
+</div>
+{% endblock %}

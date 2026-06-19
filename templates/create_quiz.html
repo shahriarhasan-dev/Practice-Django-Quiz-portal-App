@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>Create New Quiz</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Create Quiz</button>
+        <a href="{% url 'dashboard' %}" class="btn" style="background:#6c757d; margin-left:10px;">Cancel</a>
+    </form>
+</div>
+{% endblock %}

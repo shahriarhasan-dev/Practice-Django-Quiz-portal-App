@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Manage: {{ quiz.title }}</h2>
+<a href="{% url 'add_question' quiz.id %}" class="btn">+ Add Question</a>
+<a href="{% url 'dashboard' %}" class="btn" style="background:#6c757d; margin-left:10px;">Back</a>
+
+{% for question in questions %}
+<div class="card">
+    <p><strong>Q{{ forloop.counter }}: {{ question.question }}</strong></p>
+    <a href="{% url 'add_option' question.id %}" class="btn" style="font-size:13px;">+ Add Option</a>
+    <ul>
+        {% for option in question.option_set.all %}
+        <li>
+            {{ option.option }}
+            {% if option.is_correct %}
+            <span style="color:green; font-weight:bold;">(Correct)</span>
+            {% endif %}
+        </li>
+        {% empty %}
+        <li style="color:#999;">No options added yet.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% empty %}
+<p style="margin-top:15px;">No questions yet. Add your first question above.</p>
+{% endfor %}
+{% endblock %}

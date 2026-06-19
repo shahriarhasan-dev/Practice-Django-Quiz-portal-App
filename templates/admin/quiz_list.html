@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>All Quizzes</h2>
+<div class="card">
+    <a href="{% url 'addQuiz' %}" class="btn btn-primary" style="margin-bottom:15px; display:inline-block;">+ Add Quiz</a>
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+        {% for quiz in data %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ quiz.title }}</td>
+            <td>{{ quiz.description }}</td>
+            <td>
+                <a href="{% url 'questionList' quiz.id %}" class="btn btn-info">Questions</a>
+                <a href="{% url 'editQuiz' quiz.id %}" class="btn btn-secondary">Edit</a>
+                <a href="{% url 'deleteQuiz' quiz.id %}" class="btn btn-danger" onclick="return confirm('Delete this quiz?')">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" style="text-align:center; color:#999;">No quizzes added yet.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

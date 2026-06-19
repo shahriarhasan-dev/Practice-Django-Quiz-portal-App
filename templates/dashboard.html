@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Welcome, {{ user.username }}!</h2>
+
+{% if user.is_staff %}
+<div class="card" style="border-left: 4px solid #007bff;">
+    <h3>Admin Panel</h3>
+    <a href="{% url 'create_quiz' %}" class="btn">+ Create New Quiz</a>
+    {% if quizzes %}
+    <h4 style="margin-top:15px;">Manage Existing Quizzes</h4>
+    {% for quiz in quizzes %}
+    <p>{{ quiz.title }} — <a href="{% url 'manage_quiz' quiz.id %}">Manage</a></p>
+    {% endfor %}
+    {% endif %}
+</div>
+{% endif %}
+
+<h3>Available Quizzes</h3>
+{% for quiz in quizzes %}
+<div class="card">
+    <h4>{{ quiz.title }}</h4>
+    <p>{{ quiz.description }}</p>
+    <a href="{% url 'take_quiz' quiz.id %}" class="btn">Start Quiz</a>
+</div>
+{% empty %}
+<p>No quizzes available yet.</p>
+{% endfor %}
+{% endblock %}

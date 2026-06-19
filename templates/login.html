@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Quiz Portal</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background: #1a1a2e; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .card { background: white; padding: 40px; border-radius: 10px; width: 400px; }
+        .brand { text-align: center; font-size: 22px; font-weight: bold; color: #e94560; margin-bottom: 8px; }
+        .sub { text-align: center; color: #999; font-size: 13px; margin-bottom: 25px; }
+        label { display: block; margin-bottom: 5px; color: #333; font-size: 14px; font-weight: bold; }
+        input[type="text"], input[type="password"] { width: 100%; padding: 10px 12px; margin-bottom: 16px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; }
+        button { width: 100%; padding: 12px; background: #e94560; color: white; border: none; border-radius: 4px; font-size: 15px; cursor: pointer; }
+        button:hover { background: #c73652; }
+        .footer { text-align: center; margin-top: 18px; font-size: 14px; color: #555; }
+        .footer a { color: #e94560; text-decoration: none; font-weight: bold; }
+        .messages { list-style: none; margin-bottom: 15px; }
+        .messages li { padding: 10px; background: #f8d7da; color: #842029; border-radius: 4px; margin-bottom: 5px; font-size: 13px; }
+        .role-info { display: flex; gap: 10px; margin-bottom: 20px; }
+        .role-box { flex: 1; text-align: center; padding: 10px; border-radius: 6px; font-size: 13px; }
+        .role-box.admin { background: #fff3cd; color: #856404; border: 1px solid #ffc107; }
+        .role-box.participant { background: #d1ecf1; color: #0c5460; border: 1px solid #17a2b8; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="brand">🎯 Quiz Portal</div>
+        <div class="sub">Login to your account</div>
+
+        <div class="role-info">
+            <div class="role-box admin">👑 Admin<br><small>Manage quizzes</small></div>
+            <div class="role-box participant">🎓 Participant<br><small>Take quizzes</small></div>
+        </div>
+
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Enter your username" required>
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your password" required>
+            <button type="submit">Login</button>
+        </form>
+
+        <div class="footer">
+            <p>Don't have an account? <a href="{% url 'signup' %}">Register here</a></p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>👑 Admin Dashboard</h2>
+<p style="color:#666; margin-bottom:25px;">Welcome back, <strong>{{ user.username }}</strong>! Manage your quizzes from here.</p>
+
+<div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:20px; margin-bottom:30px;">
+    <div class="stat-box">
+        <h1>{{ quiz_count }}</h1>
+        <p>Total Quizzes</p>
+    </div>
+    <div class="stat-box">
+        <h1>{{ question_count }}</h1>
+        <p>Total Questions</p>
+    </div>
+    <div class="stat-box">
+        <h1>{{ participant_count }}</h1>
+        <p>Total Users</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3 style="margin-bottom:15px;">Quick Actions</h3>
+    <a href="{% url 'addQuiz' %}" class="btn btn-primary">+ Add New Quiz</a>
+    <a href="{% url 'quizList' %}" class="btn btn-secondary" style="margin-left:10px;">📋 Manage All Quizzes</a>
+</div>
+
+<div class="card">
+    <h3 style="margin-bottom:15px;">Your Quizzes</h3>
+    {% if quizzes %}
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Quiz Title</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+        {% for quiz in quizzes %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ quiz.title }}</td>
+            <td>{{ quiz.description|truncatechars:50 }}</td>
+            <td>
+                <a href="{% url 'questionList' quiz.id %}" class="btn btn-info" style="font-size:12px;">Questions</a>
+                <a href="{% url 'editQuiz' quiz.id %}" class="btn btn-secondary" style="font-size:12px;">Edit</a>
+                <a href="{% url 'deleteQuiz' quiz.id %}" class="btn btn-danger" style="font-size:12px;" onclick="return confirm('Delete this quiz?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p style="color:#999;">No quizzes yet. <a href="{% url 'addQuiz' %}" style="color:#e94560;">Add your first quiz →</a></p>
+    {% endif %}
+</div>
+
+{% endblock %}
